@@ -14,10 +14,15 @@ ENTRY = (
 )
 
 
+def entry_path(out_dir):
+    """Resolve the entry file path inside the output folder."""
+    return os.path.join(out_dir, "entry.txt")
+
+
 def main():
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
+    out_path = entry_path(out_dir)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
     os.chmod(out_path, 0o644)
